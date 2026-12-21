@@ -211,7 +211,15 @@ table.tbl{width:100%;border-collapse:collapse;min-width:820px}
   .dash-link{white-space:nowrap;width:auto}
   .kpis{grid-template-columns:repeat(2,1fr)}
 }
+@media(max-width:1000px){
+  .dash-brand b{white-space:nowrap}
+  .dash-brand small{display:none}
+}
 @media(max-width:620px){
+  .mk-body{grid-template-columns:104px 1fr}
+  .mk-row{grid-template-columns:1fr auto}
+  .mk-row span:not(.pill){display:none}
+  .mk-row s{white-space:nowrap;font-size:.64rem}
   .p-nav-links a:not(.p-nav-cta){display:none}
   .p-hero{padding:36px 0 44px}
   .mk{transform:none}
