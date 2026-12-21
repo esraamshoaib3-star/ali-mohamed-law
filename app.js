@@ -79,10 +79,13 @@
       var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
       var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent);
 
-      if (isMobile) {
-        window.location.href = url;
+      // نفتح واتساب في تاب جديد، والصفحة تفضل مكانها عشان تظهر خطة البديل
+      var opened = null;
+      try { opened = window.open(url, "_blank"); } catch (err) { opened = null; }
+      if (opened) {
+        try { opened.opener = null; } catch (err2) {}
       } else {
-        window.open(url, "_blank", "noopener");
+        window.location.href = url;
       }
 
       if (status) {
