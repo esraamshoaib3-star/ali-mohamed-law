@@ -211,7 +211,7 @@ li{margin-bottom:.4em}
 .info-card .sep{height:1px;background:var(--line);margin:16px 0}
 
 /* faq */
-.faq{display:grid;gap:10px;max-width:52em}
+.faq{display:grid;gap:10px;max-width:52em;margin-inline:auto}
 .faq details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
 .faq details[open]{border-color:var(--line-2);box-shadow:var(--shadow)}
 .faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;color:var(--ink);font-size:.96rem;display:flex;align-items:center;gap:12px;position:relative}
