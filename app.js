@@ -79,23 +79,28 @@
       var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
       var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent);
 
-      // نفتح واتساب في تاب جديد، والصفحة تفضل مكانها عشان تظهر خطة البديل
+      // رسالتك جاهزة: نجهّز زر «افتح واتساب» ونحاول نفتحه في تاب جديد
+      var openWaBtn = document.getElementById("openWaBtn");
+      if (openWaBtn) openWaBtn.href = url;
+      if (preview) preview.textContent = text;
+      if (fallback) fallback.classList.add("show");
+
       var opened = null;
       try { opened = window.open(url, "_blank"); } catch (err) { opened = null; }
-      if (opened) {
-        try { opened.opener = null; } catch (err2) {}
-      } else {
-        window.location.href = url;
-      }
+      if (opened) { try { opened.opener = null; } catch (err2) {} }
 
       if (status) {
         status.className = "form-status show ok";
         status.setAttribute("role", "status");
-        status.textContent = "اتفتح واتساب برسالتك جاهزة — ابعت الرسالة من عندك. لو مفتحش، استخدم زر الاتصال أو انسخ الرسالة من تحت.";
+        status.textContent = opened
+          ? "اتفتح واتساب في تاب جديد برسالتك جاهزة — ابعت الرسالة من عندك."
+          : "رسالتك جاهزة. اضغط «افتح واتساب» تحت، أو اتصل بالمكتب مباشرة.";
       }
 
-      if (preview) preview.textContent = text;
-      if (fallback) fallback.classList.add("show");
+      if (!opened && fallback) {
+        fallback.scrollIntoView({ block: "center" });
+        if (openWaBtn) openWaBtn.focus({ preventScroll: true });
+      }
     });
 
     var copyBtn = document.getElementById("copyMsgBtn");
