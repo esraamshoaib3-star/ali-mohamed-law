@@ -79,21 +79,16 @@
       var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
       var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent);
 
-      var win = null;
       if (isMobile) {
         window.location.href = url;
       } else {
-        win = window.open(url, "_blank", "noopener");
+        window.open(url, "_blank", "noopener");
       }
 
       if (status) {
         status.className = "form-status show ok";
         status.setAttribute("role", "status");
-        status.textContent = isMobile
-          ? "بنحوّلك على واتساب برسالتك جاهزة — ابعت الرسالة من عندك."
-          : (win
-              ? "اتفتح واتساب في نافذة جديدة برسالتك جاهزة — ابعت الرسالة من عندك."
-              : "المتصفح منع فتح النافذة. استخدم زر الاتصال أو انسخ الرسالة من الأسفل.");
+        status.textContent = "اتفتح واتساب برسالتك جاهزة — ابعت الرسالة من عندك. لو مفتحش، استخدم زر الاتصال أو انسخ الرسالة من تحت.";
       }
 
       if (preview) preview.textContent = text;
