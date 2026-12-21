@@ -149,7 +149,7 @@
             '<div class="track-grid">' +
             '<div><span class="label">نوع الملف</span><p>' + esc(r.type) + "</p></div>" +
             '<div><span class="label">الميعاد</span><p>' + (r.appointment ? esc(r.appointment) : "لسه ماتحددش") + "</p></div>" +
-            '<div><span class="label">حالة الحجز</span><p>' + esc(r.payStatus || "لا يوجد") + "</p></div>" +
+            '<div><span class="label">حالة دفع الحجز</span><p>' + esc(r.payStatus || "لا يوجد") + "</p></div>" +
             (r.note ? '<div class="wide"><span class="label">ملاحظة المكتب</span><p>' + esc(r.note) + "</p></div>" : "") +
             "</div>" +
             '<div class="fallback-actions" style="margin-top:14px">' +
