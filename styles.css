@@ -273,3 +273,16 @@ textarea.input{min-height:120px;resize:vertical}
 
 /* reduced motion */
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* form: validation + whatsapp fallback */
+.field-error{display:none;color:#a3271c;font-size:.8rem;margin-top:6px;line-height:1.6}
+.field-error.show{display:block}
+.input.invalid{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.form-status.ok{background:#eaf5ec;border-color:#cbe3d0;color:#1c5a34}
+.form-fallback{display:none;margin-top:16px;border:1px solid var(--line-2);border-radius:12px;background:var(--cream);padding:16px}
+.form-fallback.show{display:block}
+.form-fallback h4{font-family:var(--sans);font-size:.88rem;margin:0 0 6px;color:var(--navy);font-weight:600}
+.form-fallback p{font-size:.85rem;margin:0 0 11px;color:var(--body)}
+.form-fallback pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:var(--sans);font-size:.82rem;line-height:1.75;color:var(--ink);margin:0 0 12px;max-height:230px;overflow:auto;text-align:right}
+.fallback-actions{display:flex;flex-wrap:wrap;gap:9px}
+.fallback-actions .btn{font-size:.88rem;padding:11px 16px}

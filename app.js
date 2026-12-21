@@ -17,20 +17,109 @@
     });
   }
 
-  // نموذج طلب الاستشارة: للعرض فقط، لا يرسل ولا يخزن أي بيانات
+  // نموذج طلب الاستشارة: يفتح واتساب برسالة جاهزة على رقم المكتب
+  var WA_NUMBER = "201033012509";
+  var WA_DISPLAY = "01033012509";
+
   var form = document.getElementById("consultForm");
   if (form) {
+    var status = document.getElementById("formStatus");
+    var fallback = document.getElementById("formFallback");
+    var preview = document.getElementById("fallbackText");
+    var fName = document.getElementById("fName");
+    var fPhone = document.getElementById("fPhone");
+    var fType = document.getElementById("fType");
+    var fDetails = document.getElementById("fDetails");
+    var errName = document.getElementById("errName");
+    var errPhone = document.getElementById("errPhone");
+
+    var setError = function (input, node, show) {
+      if (!input || !node) return;
+      node.classList.toggle("show", !!show);
+      input.classList.toggle("invalid", !!show);
+      input.setAttribute("aria-invalid", show ? "true" : "false");
+    };
+
+    var buildText = function (name, phone, type, details) {
+      return [
+        "طلب استشارة — مكتب علي محمد للمحاماة",
+        "",
+        "الاسم: " + name,
+        "الهاتف: " + phone,
+        "نوع الملف: " + type,
+        "ملخص الموضوع: " + (details || "—")
+      ].join("\n");
+    };
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var status = document.getElementById("formStatus");
-      if (status) {
-        status.classList.add("show");
-        status.textContent =
-          "هذا النموذج للعرض فقط ولم يُرسل أي شيء. للتواصل الفعلي مع المكتب اتصل على 01033012509.";
-        status.setAttribute("role", "status");
+
+      var name = (fName.value || "").trim();
+      var phone = (fPhone.value || "").trim().replace(/[\s-]/g, "");
+      var type = (fType.value || "").trim() || "غير محدد";
+      var details = (fDetails.value || "").trim();
+
+      var badName = name.length < 3;
+      var badPhone = !/^(\+?20)?0?1[0-9]{9}$/.test(phone);
+      setError(fName, errName, badName);
+      setError(fPhone, errPhone, badPhone);
+
+      if (badName || badPhone) {
+        if (status) {
+          status.className = "form-status show";
+          status.setAttribute("role", "alert");
+          status.textContent = "اكتب الاسم ورقم موبايل صحيح قبل الإرسال.";
+        }
+        if (fallback) fallback.classList.remove("show");
+        (badName ? fName : fPhone).focus();
+        return;
       }
-      form.reset();
+
+      var text = buildText(name, phone, type, details);
+      var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+      var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent);
+
+      var win = null;
+      if (isMobile) {
+        window.location.href = url;
+      } else {
+        win = window.open(url, "_blank", "noopener");
+      }
+
+      if (status) {
+        status.className = "form-status show ok";
+        status.setAttribute("role", "status");
+        status.textContent = isMobile
+          ? "بنحوّلك على واتساب برسالتك جاهزة — ابعت الرسالة من عندك."
+          : (win
+              ? "اتفتح واتساب في نافذة جديدة برسالتك جاهزة — ابعت الرسالة من عندك."
+              : "المتصفح منع فتح النافذة. استخدم زر الاتصال أو انسخ الرسالة من الأسفل.");
+      }
+
+      if (preview) preview.textContent = text;
+      if (fallback) fallback.classList.add("show");
     });
+
+    var copyBtn = document.getElementById("copyMsgBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var txt = preview ? preview.textContent : "";
+        var done = function () {
+          copyBtn.textContent = "اتنسخت ✓";
+          setTimeout(function () { copyBtn.textContent = "انسخ الرسالة"; }, 2500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done, function () {});
+        } else if (preview) {
+          var range = document.createRange();
+          range.selectNodeContents(preview);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          try { document.execCommand("copy"); done(); } catch (err) {}
+        }
+      });
+    }
   }
 
   // سنة التذييل
